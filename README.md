@@ -3,7 +3,7 @@
 [![NPM](https://img.shields.io/npm/v/@antimatter-dimensions/notations.svg)](https://www.npmjs.com/package/@antimatter-dimensions/notations)
 [![Codacy Badge](https://app.codacy.com/project/badge/Grade/0d92aa2fdf1d4921a0f74c8c0cf989f7)](https://www.codacy.com/gh/antimatter-dimensions/notations?utm_source=github.com&amp;utm_medium=referral&amp;utm_content=antimatter-dimensions/notations&amp;utm_campaign=Badge_Grade)
 
-All the notations that are included in the current version of Antimatter Dimensions, and the upcoming Reality Update.
+All the notations that are included in the current version of [Antimatter Dimensions](https://ivark.github.io/AntimatterDimensions/).
 
 See them in action [here](https://antimatter-dimensions.github.io/notations/).
 
@@ -32,15 +32,17 @@ npm install @antimatter-dimensions/notations
 There is no default export. The correct way to import notations is:
 
 ```js
-import * as ADNotations from "@antimatter-dimensions/notations";
+import * as ADNotations from "@antimatter-dimensions/notations"; // for base notations
+import * as ADCommunityNotations from "@antimatter-dimensions/notations/community"; // for community notations
 ```
 
 ## Use
 
-All the notations are included inside `ADNotations` object:
+All the base notations are included inside `ADNotations` object, and all the community notations are inside `ADCommunityNotations`:
 
 ```js
 const scientific = new ADNotations.ScientificNotation();
+const binary = new ADCommunityNotations.BinaryNotation();
 ```
 
 The main method that notations provide is `format(value, places, placesUnder1000)`
@@ -116,14 +118,14 @@ To use community notations, download community pack from the
 The community pack can be used **separately** from the base pack. To access
 community notations from your code, use `ADCommunityNotations` instead of
 `ADNotations`. Apart from that, the usage pattern is the same as with
-the base pack
+the base pack.
 
 If you want your notation to be publicly available via this library, you should
 start by adding your notation to a `src/community` folder and making a pull
 request with it.
 
 After your PR is merged (which means that one of the maintainers decided that
-it is good enough), you can reach out to AD devs about adding it to a base game.
+it is good enough), you can reach out to AD devs about adding it to the base game.
 There is no guarantee that it will be added, but all well-made notations will
 be available as a community pack.
 
